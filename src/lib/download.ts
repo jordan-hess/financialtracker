@@ -6,6 +6,7 @@ export function downloadText(filename: string, text: string, mime: string) {
   document.body.appendChild(a)
   a.click()
   a.remove()
-  // Revoke later: some browsers start the download asynchronously.
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  // Revoke later: the browser reads the blob asynchronously, and revoking too
+  // early cancels the download on slow devices.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }

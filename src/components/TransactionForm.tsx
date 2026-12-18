@@ -88,8 +88,8 @@ export default function TransactionForm({ categories, suggestions, editing, onSu
     try {
       await onSubmit(res.value)
       if (!editing) {
-        // Keep the type and date: people often log several items in a row.
-        setValues((v) => ({ ...blank(v.type), date: v.date }))
+        // Keep the type (people often log several expenses in a row); the date goes back to today.
+        setValues((v) => blank(v.type))
         setSubmitted(false)
         setErrors({})
         amountRef.current?.focus()
